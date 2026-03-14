@@ -52,7 +52,24 @@ def test_ignores_other_types() -> None:
     assert_different_identities(obj1, obj2)
     assert obj1["foo"] is my_obj
 
-    # tuples
-    obj3 = ("a", "b")
-    obj4 = deepcopy_minimal(obj3)
-    assert obj3 is obj4
+
+def test_simple_tuple() -> None:
+    obj1 = ("a", "b")
+    obj2 = deepcopy_minimal(obj1)
+    assert obj1 == obj2
+
+
+def test_tuple_with_mutable_contents() -> None:
+    inner_dict = {"key": "value"}
+    obj1 = (inner_dict,)
+    obj2 = deepcopy_minimal(obj1)
+    assert obj1 == obj2
+    assert obj1[0] is not obj2[0]
+
+
+def test_nested_tuple() -> None:
+    inner_dict = {"key": "value"}
+    obj1 = (None, "filename.txt", inner_dict)
+    obj2 = deepcopy_minimal(obj1)
+    assert obj1 == obj2
+    assert obj1[2] is not obj2[2]
