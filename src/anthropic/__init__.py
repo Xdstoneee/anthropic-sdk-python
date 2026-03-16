@@ -93,6 +93,17 @@ __all__ = [
     "beta_tool",
     "beta_async_tool",
     "transform_schema",
+    "RemoteHost",
+    "CommandResult",
+    "ssh_run",
+    "async_ssh_run",
+    "is_destructive_command",
+    "rc_connect",
+    "rc_run",
+    "rc_system_info",
+    "async_rc_connect",
+    "async_rc_run",
+    "async_rc_system_info",
 ]
 
 if not _t.TYPE_CHECKING:
@@ -101,6 +112,19 @@ if not _t.TYPE_CHECKING:
 from .lib.tools import beta_tool, beta_async_tool
 from .lib.vertex import *
 from .lib.bedrock import *
+from .lib.remote_control import (
+    RemoteHost as RemoteHost,
+    CommandResult as CommandResult,
+    ssh_run as ssh_run,
+    async_ssh_run as async_ssh_run,
+    is_destructive_command as is_destructive_command,
+    rc_connect as rc_connect,
+    rc_run as rc_run,
+    rc_system_info as rc_system_info,
+    async_rc_connect as async_rc_connect,
+    async_rc_run as async_rc_run,
+    async_rc_system_info as async_rc_system_info,
+)
 from .lib.foundry import AnthropicFoundry as AnthropicFoundry, AsyncAnthropicFoundry as AsyncAnthropicFoundry
 from .lib.streaming import *
 
